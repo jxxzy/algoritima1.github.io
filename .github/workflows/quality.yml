@@ -1,17 +1,20 @@
 name: Extended quality verification
 on:
-  push:
+  pull_request:
     branches: [main]
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: extended-quality
+  group: extended-quality-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   browser:
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -29,29 +32,21 @@ jobs:
       - run: npm ci
       - run: npm run build && python scripts/package-practicals.py
       - run: npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 pngjs@7.0.0 pixelmatch@7.1.0
-      - name: Install browser
+      - name: Verify bundled browser
         env:
           ENGINE: ${{ matrix.engine }}
         run: |
-          if [ "$ENGINE" = chromium ] && command -v google-chrome >/dev/null; then
-            echo "PLAYWRIGHT_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
-          else
-            npx playwright install "$ENGINE"
-          fi
-      - name: Retrieve previous screenshot reference
+          node -e 'const fs=require("node:fs");const p=require("playwright")[process.env.ENGINE].executablePath();if(!fs.existsSync(p))throw Error("Missing browser: "+p);console.log(p)'
+      - name: Retrieve previous successful main screenshot reference
         env:
           GH_TOKEN: ${{ github.token }}
           ENGINE: ${{ matrix.engine }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-        run: |
-          mkdir -p visual-baseline
-          previous=$(gh api "repos/$REPO/actions/workflows/quality.yml/runs?per_page=20&branch=main&status=completed" --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id" | head -n 1)
-          if [ -n "$previous" ]; then
-            gh run download "$previous" --repo "$REPO" --name "visual-$ENGINE" --dir visual-baseline || echo "No previous matching artifact"
-          fi
+        run: node scripts/visual-baseline.mjs
       - name: Browser, accessibility and visual comparison
         env:
+          HOME: /root
           ENGINE: ${{ matrix.engine }}
         run: node scripts/extended-browser.mjs
       - name: Upload verification evidence
@@ -91,3 +86,43 @@ jobs:
           name: academic-inventory
           path: academic-inventory.json
           retention-days: 30
+
+  smoke:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install build dependencies
+        run: npm ci
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run all Python tests
+        run: |
+          for n in {1..7}; do python -B -m unittest discover -s "Bab $n" -v || exit 1; done
+      - name: Validate JavaScript syntax
+        run: node --check app.js && node --check academy.js && node --check python-worker.js && node --check assessment.js && node --check math.js && node --check tools.js && node --check experiments.js && node --check storage.js && node --check extras.js
+      - name: JavaScript and Python parity tests
+        run: node scripts/parity-test.mjs && node scripts/storage-test.mjs
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
+      - name: Build minified multipage site
+        run: npm run build
+      - name: Package exercises and validate build
+        run: |
+          python scripts/package-practicals.py
+          python scripts/check-site.py
+      - name: Install Chromium smoke-test runner
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then echo "PLAYWRIGHT_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"; else npx playwright install chromium; fi
+      - name: Browser smoke tests
+        run: node scripts/browser-smoke.mjs

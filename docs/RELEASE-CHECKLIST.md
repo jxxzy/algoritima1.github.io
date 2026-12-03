@@ -16,7 +16,7 @@
 - Verify latest successful live deployment and then publish stable tag/release; never bypass a failed quality gate.
 
 ## Latest evidence
-Commit 70822e1 deployed successfully in [Actions run 44520297773](https://github.com/jxxzy/algoritima1/actions/runs/44520297773). Unit tests, parity, dependency audit, browser smoke and deployment passed. 36 CSS keyframe definitions counted; visual behavior is not certified by the count. Newer changes require their own CI evidence.
+Commit 70822e1 deployed successfully in [Actions run 44520297773](https://github.com/jxxzy/algoritima1.github.io/actions/runs/44520297773). Unit tests, parity, dependency audit, browser smoke and deployment passed. 36 CSS keyframe definitions counted; visual behavior is not certified by the count. Newer changes require their own CI evidence.
 
 ## Extended gates
 See [quality guide](QUALITY.md) and [80-feature registry](feature-registry.json). Public deployment cd67115 passed run 44520889160. Stable tagging remains blocked until all requirements are evidenced.
@@ -25,3 +25,6 @@ See [quality guide](QUALITY.md) and [80-feature registry](feature-registry.json)
 Focusable code/table regions, valid ARIA regions, transactional backup schema validation and rollback, multi-file modules, error inspector, editable pseudocode, session history and searchable help; latest acceptance requires new CI evidence. Real runtime test at c55e0a5 passed before these additions. Extended Chromium found serious accessibility groups; this patch specifically addresses those targets.
 
 Runtime at c55e0a5 passed real Python checks. Prior Chromium axe findings were addressed in f5ddf92. Academic extraction originally blocked by apt mirror failures; pypdf replacement added. Public HTTP hash check added after Pages deployment. These new gates are not yet evidence of a successful run.
+
+## December changes (pending acceptance)
+Branch graphs, numeric decision tree, token formatter, variable tracing, skill statistics, self-study certificate, local PDF library and partial English controls now have code. Do not declare full Stable until current CI, permissions, physical-device testing and outstanding scope are verified.

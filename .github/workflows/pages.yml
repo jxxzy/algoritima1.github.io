@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -15,7 +16,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality:
+    uses: ./.github/workflows/quality.yml
+    permissions:
+      contents: read
+      actions: read
   deploy:
+    needs: quality
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -65,4 +72,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
       - name: Verify public deployment against local build
-        run: python scripts/live-check.py https://jxxzy.github.io/algoritima1/
+        run: python scripts/live-check.py "${{ steps.deployment.outputs.page_url }}"

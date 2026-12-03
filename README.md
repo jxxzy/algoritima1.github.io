@@ -63,7 +63,7 @@ Workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) memasang
 1. Pada repository GitHub, buka **Settings → Pages** dan pilih **GitHub Actions** sebagai sumber deployment.
 2. Push perubahan ke branch `main`.
 3. Periksa **Actions → Deploy learning site to GitHub Pages** dan tunggu sampai langkah deploy berhasil.
-4. URL aktif ditampilkan pada hasil workflow atau **Settings → Pages**. Untuk repository ini biasanya `https://jxxzy.github.io/algoritima1/`.
+4. URL aktif ditampilkan pada hasil workflow atau **Settings → Pages**. Untuk repository ini biasanya `https://jxxzy.github.io/algoritima1.github.io/`.
 
 GitHub Pages mengelola header cache server. Build memberi nama hash pada CSS/JavaScript dan menggunakan service worker untuk cache versi aset serta materi offline; konfigurasi ini tidak mengubah TTL header yang ditetapkan GitHub Pages.
 
@@ -80,3 +80,6 @@ Mobile (320–767 px) menggunakan navigasi bawah dan drawer; tablet (768–1099 
 ## Development and release
 
 See [developer guide](docs/DEVELOPMENT.md), [learning guide](docs/LEARNING.md), [release checklist](docs/RELEASE-CHECKLIST.md), [changelog](CHANGELOG.md), [privacy](PRIVACY.md) and [security](SECURITY.md). The release checklist distinguishes implementation from verification; Stable is not claimed until every mandatory gate is evidenced.
+
+### Advanced learning tools
+Explicit branch links, custom numeric decision tree, AST-checked formatter, bounded Python variable trace, three heuristic difficulty levels, skill-level attempt history, local self-study SVG certificate, PDF catalog and local PDF opening, and persistent navigation language preference. English coverage is partial; original PDF distribution requires permission.

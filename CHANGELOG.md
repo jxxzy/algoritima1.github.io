@@ -9,3 +9,8 @@
 - Stable release remains gated by verified academic source rights, browser/runtime tests and live validation.
 
 - Add syntax compilation, saved projects, local Python file import, whitespace formatting, daily challenge, bank review, concept lab, learning calendar and offline manager.
+
+## Unreleased — December 2026 hardening
+- Gate Pages deployment on cross-browser, runtime and academic automation; use matching Playwright container and report launch errors.
+- Fix duplicate exam completion, invalid blank answers, project save consistency, template selection on imported code, execution lifecycle and service worker scope.
+- Extend regression tests and visual coverage. Verification pending CI; no Stable claim.
