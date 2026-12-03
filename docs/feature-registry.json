@@ -150,7 +150,7 @@
       "group": "Learning",
       "name": "PDF library",
       "status": "PARTIAL",
-      "gap": "Source rights unverified; inventory only",
+      "gap": "Catalog, local PDF viewer and chapter links implemented; source distribution permission unverified",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -238,7 +238,7 @@
       "group": "Studio",
       "name": "Code formatter",
       "status": "PARTIAL",
-      "gap": "Trailing whitespace only",
+      "gap": "Token-aware formatter with AST equivalence; not full Black/PEP8 formatting",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -293,8 +293,8 @@
       "id": 37,
       "group": "Lab",
       "name": "Flowchart builder",
-      "status": "PARTIAL",
-      "gap": "Sequential flowchart with branch labels",
+      "status": "IMPLEMENTED",
+      "gap": "Explicit branch edges, loops, validation and SVG; CI pending",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -310,7 +310,7 @@
       "group": "Lab",
       "name": "Variable inspector",
       "status": "PARTIAL",
-      "gap": "Concept/function inspector, not arbitrary live variables",
+      "gap": "Real editor line trace and local snapshots; no interactive pause or external module tracing",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -342,7 +342,7 @@
       "group": "Lab",
       "name": "Decision tree",
       "status": "PARTIAL",
-      "gap": "Grade/flowchart models, not arbitrary tree",
+      "gap": "Custom numeric decision tree with JSON editor and traversal; no graphical editor",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -454,7 +454,7 @@
       "group": "Assessment",
       "name": "Difficulty selector",
       "status": "PARTIAL",
-      "gap": "Basic/application categories, not calibrated difficulty",
+      "gap": "Three heuristic levels; empirical difficulty calibration pending",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -477,8 +477,8 @@
       "id": 60,
       "group": "Assessment",
       "name": "Competency analysis",
-      "status": "PARTIAL",
-      "gap": "Aggregate by scope, not skill model",
+      "status": "IMPLEMENTED",
+      "gap": "Per-skill attempt counts, accuracy and sample size; CI pending",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -493,8 +493,8 @@
       "id": 62,
       "group": "Assessment",
       "name": "Completion certificate",
-      "status": "PARTIAL",
-      "gap": "Local study recap, not official certificate",
+      "status": "IMPLEMENTED",
+      "gap": "Downloadable self-study SVG with completion gate; not institutional",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {
@@ -597,8 +597,8 @@
       "id": 75,
       "group": "System",
       "name": "Language settings",
-      "status": "OPEN",
-      "gap": "Indonesian-only interface",
+      "status": "PARTIAL",
+      "gap": "Persistent Indonesian/English navigation and core controls; lessons and remaining UI Indonesian",
       "acceptance": "PENDING_FEATURE_SPECIFIC_VERIFICATION"
     },
     {

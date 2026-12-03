@@ -290,7 +290,7 @@ function chapterPage(number) {
     chapter: number,
     title: `${details.title} | Belajar Algoritma`,
     description: details.description,
-    canonical: `https://jxxzy.github.io/algoritima1/bab-${number}/`,
+    canonical: `https://jxxzy.github.io/algoritima1.github.io/bab-${number}/`,
     navHtml,
     main: `<header class="topbar"><button class="mobile-menu" id="mobile-menu" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Buka navigasi">☰</button><div class="breadcrumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><strong>Bab ${number}</strong></div><button class="focus-toggle" id="focus-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◎</span> Mode fokus</button><a class="topbar-link" href="lab/index.html#lab">Coba di Lab <span aria-hidden="true">↗</span></a></header><div class="chapter-reading-layout"><div class="chapter-reading">${content}<nav class="chapter-pagination" aria-label="Navigasi antar bab">${previous}${next}</nav></div>${toc}</div>${rewriteLinks(footer, 'chapter', number)}`,
   });
@@ -369,7 +369,7 @@ const homePage = renderPage({
   kind: 'home',
   title: 'Belajar Algoritma — Algoritma dan Struktur Data I',
   description: 'Dashboard pembelajaran interaktif Algoritma dan Struktur Data I dengan materi Bab 1–7, progres, lab, visualizer, dan kode Python.',
-  canonical: 'https://jxxzy.github.io/algoritima1/',
+  canonical: 'https://jxxzy.github.io/algoritima1.github.io/',
   main: dashboard,
 });
 await writeFile(path.join(outputDirectory, 'index.html'), homePage);
@@ -386,7 +386,7 @@ const labPage = renderPage({
   kind: 'lab',
   title: 'Laboratorium Interaktif | Belajar Algoritma',
   description: 'Coba algoritma durasi, parkir, dan geometri, lalu jalankan visualizer langkah demi langkah.',
-  canonical: 'https://jxxzy.github.io/algoritima1/lab/',
+  canonical: 'https://jxxzy.github.io/algoritima1.github.io/lab/',
   navHtml: rewriteLinks(nav, 'chapter', 1),
   main: `<header class="topbar"><button class="mobile-menu" id="mobile-menu" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Buka navigasi">☰</button><div class="breadcrumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><strong>Laboratorium</strong></div><button class="focus-toggle" id="focus-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◎</span> Mode fokus</button></header>${studio}${fragments.lab}${visualizer()}${rewriteLinks(footer, 'chapter', 1)}`,
 });
@@ -398,7 +398,7 @@ const referencePage = renderPage({
   kind: 'reference',
   title: 'Referensi Cepat | Belajar Algoritma',
   description: 'Referensi ringkas tipe data Python, operator, serta rumus konversi algoritma.',
-  canonical: 'https://jxxzy.github.io/algoritima1/referensi/',
+  canonical: 'https://jxxzy.github.io/algoritima1.github.io/referensi/',
   navHtml: rewriteLinks(nav, 'chapter', 1),
   main: `<header class="topbar"><button class="mobile-menu" id="mobile-menu" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Buka navigasi">☰</button><div class="breadcrumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><strong>Referensi cepat</strong></div><button class="focus-toggle" id="focus-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◎</span> Mode fokus</button></header>${fragments.reference}${rewriteLinks(footer, 'chapter', 1)}`,
 });
@@ -440,8 +440,8 @@ await writeFile(path.join(outputDirectory, 'assets', 'icon.svg'), `<svg xmlns="h
 const assetFiles = await readdir(path.join(outputDirectory, 'assets'));
 const pages = ['index.html', 'bab-1/index.html', 'bab-2/index.html', 'bab-3/index.html', 'bab-4/index.html', 'bab-5/index.html', 'bab-6/index.html', 'bab-7/index.html', 'lab/index.html', 'referensi/index.html'];
 await writeFile(path.join(outputDirectory,'python-worker.js'), await readFile(path.join(root,'python-worker.js')));
-await writeFile(path.join(outputDirectory,'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://jxxzy.github.io/algoritima1/sitemap.xml\n');
-await writeFile(path.join(outputDirectory,'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>'<url><loc>https://jxxzy.github.io/algoritima1/'+p.replace('index.html','')+'</loc></url>').join('')+'</urlset>');
+await writeFile(path.join(outputDirectory,'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://jxxzy.github.io/algoritima1.github.io/sitemap.xml\n');
+await writeFile(path.join(outputDirectory,'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>'<url><loc>https://jxxzy.github.io/algoritima1.github.io/'+p.replace('index.html','')+'</loc></url>').join('')+'</urlset>');
 const offlineFiles = [...pages, 'manifest.webmanifest', 'search-index.json', 'curriculum.json', 'python-worker.js', ...pythonFiles, ...assetFiles.map((name) => `assets/${name}`)];
 const cacheFingerprint = createHash('sha256');
 for (const file of [...offlineFiles].sort()) {

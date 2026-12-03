@@ -46,6 +46,7 @@ jobs:
         run: node scripts/visual-baseline.mjs
       - name: Browser, accessibility and visual comparison
         env:
+          HOME: /root
           ENGINE: ${{ matrix.engine }}
         run: node scripts/extended-browser.mjs
       - name: Upload verification evidence
