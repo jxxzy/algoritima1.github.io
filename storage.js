@@ -25,7 +25,7 @@ function validate(k,raw){
  else if(k.endsWith('quizzes-v1'))ok=record(x)&&Object.entries(x).every(([id,v])=>/^[1-7]$/.test(id)&&typeof v==='boolean');
  else if(k.endsWith('bookmarks-v1'))ok=limit(x,100)&&x.every(v=>typeof v==='string'&&topic.test(v));
  else if(k==='academy-timer-v2')ok=record(x)&&['focus','break'].includes(x.timerPhaseValue)&&[x.focusDuration,x.breakDuration,x.timerRemaining,x.completedFocusSessions].every(v=>finite(v,0,86400000))&&(x.timerDeadline===null||finite(x.timerDeadline,0,Date.now()+86400000));
- else if(k==='academy-exams-v1')ok=limit(x,20)&&x.every(v=>record(v)&&str(v.mode,150)&&str(v.date,100)&&finite(v.score,0,100)&&finite(v.total,1,100)&&v.score<=v.total);
+ else if(k==='academy-exams-v1')ok=limit(x,20)&&x.every(v=>record(v)&&str(v.mode,150)&&str(v.date,100)&&finite(v.score,0,100)&&finite(v.total,1,100)&&v.score<=v.total&&(v.attempts===undefined||(limit(v.attempts,20)&&v.attempts.length===v.total&&v.attempts.every(a=>record(a)&&str(a.skill,100)&&Number.isInteger(a.chapter)&&finite(a.chapter,1,7)&&['basic','application','advanced'].includes(a.level)&&typeof a.correct==='boolean')&&v.attempts.filter(a=>a.correct).length===v.score)));
  else if(k==='academy-projects-v1')ok=limit(x,20)&&x.every(v=>record(v)&&str(v.name,50)&&str(v.code,60000)&&str(v.stdin||'',10000));
  else if(k==='academy-flow-v1')ok=limit(x,20)&&x.every(v=>record(v)&&['start','input','process','decision','end'].includes(v.kind)&&str(v.label,80)&&str(v.yes||'',80)&&str(v.no||'',80));
  else if(k==='academy-modules-v1')ok=limit(x,10)&&x.every(v=>record(v)&&/^[a-zA-Z_][a-zA-Z0-9_]{0,39}\.py$/.test(v.name)&&v.name!=='main.py'&&str(v.code,20000))&&new Set(x.map(v=>v.name)).size===x.length;
