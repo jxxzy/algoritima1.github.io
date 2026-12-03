@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/inject-academy-core.mjs"
+    "build": "node scripts/build.mjs && node scripts/inject-academy-core.mjs && node --test tests/academy-shared.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
