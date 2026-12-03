@@ -35,7 +35,8 @@ jobs:
       - name: Verify bundled browser
         env:
           ENGINE: ${{ matrix.engine }}
-        run: node -e 'const fs=require("node:fs");const p=require("playwright")[process.env.ENGINE].executablePath();if(!fs.existsSync(p))throw Error("Missing browser: "+p);console.log(p)'
+        run: |
+          node -e 'const fs=require("node:fs");const p=require("playwright")[process.env.ENGINE].executablePath();if(!fs.existsSync(p))throw Error("Missing browser: "+p);console.log(p)'
       - name: Retrieve previous successful main screenshot reference
         env:
           GH_TOKEN: ${{ github.token }}
