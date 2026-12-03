@@ -26,6 +26,9 @@ try{
  await page.locator('#exam-start').click();assert.match(await page.locator('#exam-status').innerText(),/Soal 1 \/ 10/);
  await page.locator('#exam-answer').fill('0');await page.locator('#exam-form button[type=submit]').click();assert.ok((await page.locator('#exam-feedback').innerText()).length>0);
  await page.locator('#exam-next').click();assert.match(await page.locator('#exam-status').innerText(),/Soal 2 \/ 10/);
+ await page.locator('#exam-form').evaluate(form=>form.dispatchEvent(new Event('submit',{cancelable:true})));assert.match(await page.locator('#exam-feedback').innerText(),/angka yang valid/);
+ for(let i=1;i<10;i++){await page.locator('#exam-answer').fill('0');await page.locator('#exam-form button[type=submit]').click();await page.locator('#exam-next').click();}
+ assert.match(await page.locator('#exam-status').innerText(),/Selesai/);await page.locator('#exam-next').evaluate(el=>el.click());assert.equal(await page.locator('#exam-history li').count(),1);
  // Wait for service worker installation and verify canonical chapter route and index offline.
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));});await context.setOffline(true);await page.goto(base+'bab-3/');assert.match(await page.title(),/Bab 3/);const cached=await page.evaluate(async()=>Array.isArray(await (await fetch('search-index.json',{cache:'no-store'})).json()));assert.equal(cached,true);await context.setOffline(false);
  for(const width of [320,360,390,430,768,1024,1280,1440,1920]){

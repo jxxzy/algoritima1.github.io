@@ -15,7 +15,7 @@ try{
  for(const [width,height] of [[390,844],[1440,900]]){
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
   const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));
-  for(const [name,route] of [['home',''],['chapter','bab-4/'],['studio','lab/'],['reference','referensi/']]){
+  for(const [name,route] of [['home',''],...Array.from({length:7},(_,i)=>['chapter-'+(i+1),'bab-'+(i+1)+'/']),['studio','lab/'],['reference','referensi/']]){
    await page.goto(base+route,{waitUntil:'load'});await page.locator('main').waitFor();await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,engine+' '+width+' '+route+' overflow');
    await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
@@ -29,7 +29,7 @@ try{
   await page.goto(base+'lab/');await page.locator('#cx-search').click();assert.match(await page.locator('#cx-search-out').innerText(),/indeks 4/);await ctx.close();
  }
  assert.deepEqual(report.errors,[]);
-}finally{await browser?.close();server.kill();await writeFile('quality-output/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}
+}catch(error){report.errors.push(String(error?.stack||error));throw error;}finally{await browser?.close();server.kill();await writeFile('quality-output/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}
 const severe=report.accessibility.flatMap(v=>v.violations.filter(x=>['critical','serious'].includes(x.impact)));
 const significant=report.visualDiff.filter(v=>v.error||v.pct>3);
 if(severe.length||significant.length)throw Error('Extended gate: '+severe.length+' serious/critical accessibility groups; '+significant.length+' visual changes > 3%. Review evidence before Stable.');

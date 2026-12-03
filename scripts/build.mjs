@@ -456,18 +456,18 @@ self.addEventListener('activate', event => event.waitUntil(caches.keys().then(ke
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
   if (request.mode === 'navigate') {
     const canonical = new URL(url); canonical.search = ''; if(canonical.pathname.endsWith('/')) canonical.pathname += 'index.html';
-    event.respondWith(fetch(request).then(response => { if(response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(canonical.href, copy)); } return response; }).catch(async () => (await caches.match(canonical.href)) || new Response('Halaman ini tidak tersedia secara offline.', {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
+    event.respondWith(fetch(request).then(response => { if(response.ok && CORE.includes(canonical.href)) { const copy = response.clone(); event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(canonical.href, copy)).catch(()=>{})); } return response; }).catch(async () => (await caches.match(canonical.href)) || new Response('Halaman ini tidak tersedia secara offline.', {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
     return;
   }
   if (url.pathname.includes('/assets/')) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone())); return response; })));
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response.ok) { const copy=response.clone(); event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(()=>{})); } return response; })));
     return;
   }
   if (url.pathname.endsWith('.py') || url.pathname.endsWith('/search-index.json') || url.pathname.endsWith('/curriculum.json') || url.pathname.endsWith('/python-worker.js')) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone())); return response; })));
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response.ok) { const copy=response.clone(); event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(()=>{})); } return response; })));
   }
 });`;
 await writeFile(path.join(outputDirectory, 'sw.js'), swSource);
